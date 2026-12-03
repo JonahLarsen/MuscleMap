@@ -5,8 +5,8 @@
 .\venv\Scripts\Activate.ps1
 
 # Setup data and output paths
-$data_path = Join-Path $HOME "Documents\code\output"
-$output_path = Join-Path $HOME "Documents\code\MM-out-july1\sept17"
+$data_path = Join-Path $HOME "Documents\code\output\Ballet Sharing"
+$output_path = Join-Path $HOME "Documents\code\ballet-MM-out-oct22\Ballet Sharing"
 
 Write-Host "Data path is $data_path"
 Write-Host "Output path is $output_path"
@@ -15,9 +15,7 @@ Write-Host "Output path is $output_path"
 New-Item -ItemType Directory -Force -Path "$output_path\sourcedata" | Out-Null
 
 # List of subject IDs
-$ids = @("001(2)")
-
-# Running through 025(1)
+$ids = @("001(1)", "002(1)", "003(1)", "004(1)", "005(1)", "006(1)", "007(1)", "008(1)", "013(1)")
 
 foreach ($id in $ids) {
 
@@ -60,35 +58,35 @@ foreach ($id in $ids) {
     $inputFile = "$sessionDir\Johnson_BACH_${id}_ses-T1w.nii.gz"
 
     Write-Host "outputing to $sessionDir"
-    # Abdomen
-    py .\scripts\mm_segment.py -i $inputFile -r abdomen -o $sessionDir
+    # Whole Body
+    py .\scripts\mm_segment.py -i $inputFile -o $sessionDir
 
     Move-Item `
         "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
         "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-abdomen_dseg.nii.gz" `
         -Force
 
-    # Pelvis
-    py .\scripts\mm_segment.py -i $inputFile -r pelvis -o $sessionDir
+    # # Pelvis
+    # py .\scripts\mm_segment.py -i $inputFile -r pelvis -o $sessionDir
 
-    Move-Item `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-pelvis_dseg.nii.gz" `
-        -Force
+    # Move-Item `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-pelvis_dseg.nii.gz" `
+    #     -Force
 
-    # Thigh
-    py .\scripts\mm_segment.py -i $inputFile -r thigh -o $sessionDir
+    # # Thigh
+    # py .\scripts\mm_segment.py -i $inputFile -r thigh -o $sessionDir
 
-    Move-Item `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-thigh_dseg.nii.gz" `
-        -Force
+    # Move-Item `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-thigh_dseg.nii.gz" `
+    #     -Force
 
-    # Leg
-    py .\scripts\mm_segment.py -i $inputFile -r leg -o $sessionDir
+    # # Leg
+    # py .\scripts\mm_segment.py -i $inputFile -r leg -o $sessionDir
 
-    Move-Item `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
-        "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-leg_dseg.nii.gz" `
-        -Force
+    # Move-Item `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_dseg.nii.gz" `
+    #     "$sessionDir\Johnson_BACH_${id}_ses-T1w_chunk-leg_dseg.nii.gz" `
+    #     -Force
 }
