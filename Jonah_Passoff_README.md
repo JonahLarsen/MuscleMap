@@ -1,0 +1,9 @@
+### This Repo is a fork of the actual Muscle Map repo. 
+
+The scripts added here are the original scripts I believe the lab was given and then the powershell versions that have been written based on the og script indvidually to work for specific projects. There are dcm2niix scripts which take dicom files and turn them to niifty files and then the musclemap scripts which take the niifty files and stitch them together and then run Muscle Map on them. 
+
+It would be nice to write a better version that does not have to have filenames and such hardcoded. That will likely require a more standardized file structure/layout/naming etc. I also started building a very basic proof of concept easy to use tkinter GUI which is contained in the GUI directory. It's doesn't actually do much other than get the path for input and output folders as strings. Ideally it would make it so anyone in the lab could more easily run MuscleMap on their projects without needing somehow to create a script for their specific project, but again that will probably require some coordination/standardization. 
+
+Muscle Map includes a gui in mm_gui.py but it just runs one mri in niifty format through MuscleMap, and we want to be able to run them in large batches, hence the custom scripts and gui. 
+
+The old scripts were running each different model on the stitched niifty images. *That is not the way to do it now*. MuscleMap has a whole body model that can just be run once on the full stitched image, and it is much higher quality. That is the way it is done in all the powershell scripts now. On the ultranas in the MuscleMap folder we have the output for the three projects we've run MuscleMap for. There is a folder of ballet/bach from before the whole body model. And then whole body model output for bach, svo, and the soccer data.
