@@ -49,7 +49,7 @@ foreach ($id in $ids) {
 
 
     & sct_image `
-        -i $t1w_F100 `
+        -i $t1w_F0 $t1w_F50 $t1w_F100 $t1w_F150 $t1w_F200 $t1w_F250 $t1w_F300 $t1w_F350 `
         -stitch `
         -o "$sessionDir\Johnson_SVO_${id}_ses-T1w-testing.nii.gz"
 
